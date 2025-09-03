@@ -1,0 +1,103 @@
+import React, { useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { colors, styles } from '../../config/themes/app-theme';
+import { CalculatorButton } from '../components/CalculatorButton';
+import { useCalculator } from '../hooks/useCalculator';
+
+export const CalculatorScreen = () => {
+  const {
+    number,
+    previewNumber,
+    signLastOperator,
+    result,
+    buildNumber,
+    clear,
+    deleteLastDigit,
+    toggleSign,
+    divideOperation,
+    multiplyOperation,
+    addOperation,
+    subtractOperation,
+    calculateResult,
+  } = useCalculator();
+  return (
+    <View style={styles.calculatorContainer}>
+      <View style={{ paddingBottom: 20, paddingHorizontal: 30 }}>
+        <Text style={styles.mainResult}>
+          {previewNumber === '' ? number : previewNumber}
+          {signLastOperator}
+          {previewNumber === '' || number === '0' ? '' : number}
+        </Text>
+        <Text style={styles.subResult}>{result}</Text>
+      </View>
+      <View style={styles.row}>
+        <CalculatorButton
+          onPress={() => clear()}
+          label="C"
+          color={colors.lightGray}
+          blackText
+        />
+        <CalculatorButton
+          onPress={() => toggleSign()}
+          label="+/-"
+          color={colors.lightGray}
+          blackText
+        />
+        <CalculatorButton
+          onPress={() => deleteLastDigit()}
+          label="del"
+          color={colors.lightGray}
+          blackText
+        />
+        <CalculatorButton
+          onPress={() => divideOperation()}
+          label="÷"
+          color={colors.orange}
+        />
+      </View>
+      <View style={styles.row}>
+        <CalculatorButton onPress={() => buildNumber('7')} label="7" />
+        <CalculatorButton onPress={() => buildNumber('8')} label="8" />
+        <CalculatorButton onPress={() => buildNumber('9')} label="9" />
+        <CalculatorButton
+          onPress={() => multiplyOperation()}
+          label="X"
+          color={colors.orange}
+        />
+      </View>
+      <View style={styles.row}>
+        <CalculatorButton onPress={() => buildNumber('4')} label="4" />
+        <CalculatorButton onPress={() => buildNumber('5')} label="5" />
+        <CalculatorButton onPress={() => buildNumber('6')} label="6" />
+        <CalculatorButton
+          onPress={() => subtractOperation()}
+          label="-"
+          color={colors.orange}
+        />
+      </View>
+      <View style={styles.row}>
+        <CalculatorButton onPress={() => buildNumber('1')} label="1" />
+        <CalculatorButton onPress={() => buildNumber('2')} label="2" />
+        <CalculatorButton onPress={() => buildNumber('3')} label="3" />
+        <CalculatorButton
+          onPress={() => addOperation()}
+          label="+"
+          color={colors.orange}
+        />
+      </View>
+      <View style={styles.row}>
+        <CalculatorButton
+          onPress={() => buildNumber('0')}
+          label="0"
+          doubleSize
+        />
+        <CalculatorButton onPress={() => buildNumber('.')} label="." />
+        <CalculatorButton
+          onPress={() => calculateResult()}
+          label="="
+          color={colors.orange}
+        />
+      </View>
+    </View>
+  );
+};
