@@ -1,0 +1,6 @@
+export * from './movies/now-playing.use-case'
+export * from './movies/top-rated.use-case'
+export * from './movies/upcoming.use-case'
+export * from './movies/popular.use-case'
+export * from './detailMovie/detail-movie.use-case'
+export * from './actors-movie/actors-movie.use-case'
